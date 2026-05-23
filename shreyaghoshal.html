@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya Ghoshal — Melody of Emotions</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           SHREYA GHOSHAL - MELODY OF EMOTIONS
+           Complete Stylesheet (Embedded)
+           ============================================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --text-primary: #f0e6d3;
+            --text-secondary: #a89b8c;
+            --text-muted: #6b6060;
+            --accent-gold: #d4a574;
+            --accent-rose: #c77dba;
+            --accent-warm: #e8a87c;
+
+            /* Mood Colors */
+            --mood-happy: #f6d365;
+            --mood-happy-end: #fda085;
+            --mood-heartbroken: #667eea;
+            --mood-heartbroken-end: #764ba2;
+            --mood-romantic: #f093fb;
+            --mood-romantic-end: #f5576c;
+            --mood-peaceful: #4facfe;
+            --mood-peaceful-end: #00f2fe;
+            --mood-motivated: #fa709a;
+            --mood-motivated-end: #fee140;
+            --mood-nostalgic: #a18cd1;
+            --mood-nostalgic-end: #fbc2eb;
+
+            /* Typography */
+            --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Spacing */
+            --section-padding: clamp(60px, 10vh, 120px);
+
+            /* Glass */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        *,*::before,*::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+        body { font-family: var(--font-sans); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        ::selection { background: var(--accent-rose); color: white; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 3px; }
+
+        /* Cursor Glow */
+        .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%); pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: opacity 0.3s ease; will-change: transform; }
+        .cursor-trail { position: fixed; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); opacity: 0.6; transition: width 0.3s, height 0.3s, opacity 0.3s; will-change: transform; }
+        .cursor-trail.hovering { width: 40px; height: 40px; opacity: 0.2; border: 1px solid var(--accent-gold); background: transparent; }
+
+        /* Particle Canvas */
+        #particleCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.4; }
+
+        /* Floating Navigation */
+        .floating-nav { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 40px); max-width: 900px; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 50px; box-shadow: var(--glass-shadow); }
+        .nav-logo { display: flex; align-items: center; gap: 8px; }
+        .logo-note { font-size: 1.4rem; color: var(--accent-gold); animation: pulse-note 2s ease-in-out infinite; }
+        @keyframes pulse-note { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.7; } }
+        .logo-text { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 400; padding: 6px 14px; border-radius: 20px; transition: all 0.3s ease; position: relative; }
+        .nav-link:hover, .nav-link.active { color: var(--text-primary); background: rgba(212, 165, 116, 0.1); }
+        .nav-link.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--accent-gold); }
+        .random-emotion-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid var(--accent-gold); background: rgba(212, 165, 116, 0.1); color: var(--accent-gold); border-radius: 20px; cursor: pointer; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; transition: all 0.3s ease; }
+        .random-emotion-btn:hover { background: var(--accent-gold); color: var(--bg-primary); transform: scale(1.05); }
+        .dice-icon { font-size: 1rem; }
+
+        /* Hero Section */
+        .hero-section { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 2; }
+        .hero-bg-layers { position: absolute; inset: 0; z-index: 0; }
+        .gradient-layer { position: absolute; inset: 0; opacity: 0.6; }
+        .gradient-1 { background: linear-gradient(135deg, #0c0c1d 0%, #1a0a2e 25%, #2d1b4e 50%, #1a0a2e 75%, #0c0c1d 100%); animation: gradientShift1 15s ease-in-out infinite; }
+        .gradient-2 { background: linear-gradient(225deg, transparent 0%, rgba(212, 165, 116, 0.1) 30%, rgba(199, 125, 186, 0.08) 60%, transparent 100%); animation: gradientShift2 20s ease-in-out infinite; }
+        .gradient-3 { background: radial-gradient(ellipse at 30% 50%, rgba(199, 125, 186, 0.1) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(212, 165, 116, 0.08) 0%, transparent 60%); animation: gradientShift3 12s ease-in-out infinite; }
+        @keyframes gradientShift1 { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.05); } }
+        @keyframes gradientShift2 { 0%, 100% { opacity: 0.4; transform: rotate(0deg); } 50% { opacity: 0.7; transform: rotate(2deg); } }
+        @keyframes gradientShift3 { 0%, 100% { opacity: 0.5; } 33% { opacity: 0.8; } 66% { opacity: 0.3; } }
+        .floating-notes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .floating-note { position: absolute; font-size: 1.2rem; opacity: 0; animation: floatUp 8s ease-in-out infinite; color: var(--accent-gold); }
+        @keyframes floatUp { 0% { opacity: 0; transform: translateY(100vh) rotate(0deg); } 10% { opacity: 0.3; } 90% { opacity: 0.3; } 100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); } }
+
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; max-width: 900px; }
+        .hero-image-container { margin-bottom: 40px; display: flex; justify-content: center; }
+        .image-frame { position: relative; width: 180px; height: 180px; border-radius: 50%; overflow: visible; }
+        .image-placeholder { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .shreya-hero { background: linear-gradient(135deg, #2d1b4e, #1a0a2e, #3d2b5e); border: 2px solid rgba(212, 165, 116, 0.3); }
+        .placeholder-art { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .art-circle { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose)); opacity: 0.6; }
+        .art-note { font-size: 2rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .art-text { font-family: var(--font-serif); font-size: 0.7rem; color: var(--accent-gold); letter-spacing: 2px; text-transform: uppercase; position: absolute; bottom: 25px; }
+        .image-glow { position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%); animation: glowPulse 4s ease-in-out infinite; z-index: -1; }
+        @keyframes glowPulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 0.8; } }
+
+        .hero-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px; }
+        .title-line { display: block; overflow: hidden; }
+        .word { display: inline-block; animation: wordReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: calc(var(--delay) * 0.15s + 0.5s); opacity: 0; transform: translateY(40px); }
+        .word.italic { font-style: italic; color: var(--accent-gold); }
+        @keyframes wordReveal { to { opacity: 1; transform: translateY(0); } }
+        .hero-subtitle { font-family: var(--font-sans); font-size: clamp(0.9rem, 2vw, 1.1rem); color: var(--text-secondary); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 60px; opacity: 0; animation: fadeInUp 1s ease forwards; animation-delay: 1.5s; }
+        .hero-question { position: relative; display: inline-block; padding: 30px 50px; opacity: 0; animation: fadeInUp 1s ease forwards; animation-delay: 2s; }
+        .question-glow { position: absolute; inset: 0; border-radius: 20px; background: radial-gradient(ellipse, rgba(212, 165, 116, 0.08) 0%, transparent 70%); animation: questionGlow 3s ease-in-out infinite; }
+        @keyframes questionGlow { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+        .question-text { font-family: var(--font-serif); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 400; font-style: italic; color: var(--accent-gold); position: relative; }
+        .question-underline { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); margin: 16px auto 0; animation: expandLine 2s ease forwards; animation-delay: 2.5s; transform: scaleX(0); }
+        @keyframes expandLine { to { transform: scaleX(1); width: 120px; } }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: fadeIn 1s ease forwards; animation-delay: 3s; }
+        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent-gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+        @keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.3); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        section { position: relative; padding: var(--section-padding) 20px; min-height: 100vh; z-index: 2; }
+        .section-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .section-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; }
+        .section-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 16px; font-weight: 500; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+        .section-tag.visible { opacity: 1; transform: translateY(0); }
+        .section-title { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; margin-bottom: 16px; opacity: 0; transform: translateY(30px); transition: all 0.8s ease 0.1s; }
+        .section-title.visible { opacity: 1; transform: translateY(0); }
+        .section-subtitle { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-weight: 300; line-height: 1.8; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.2s; }
+        .section-subtitle.visible { opacity: 1; transform: translateY(0); }
+
+        /* Mood Section */
+        .mood-section { background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); }
+        .mood-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        .mood-card { position: relative; padding: 40px 30px; border-radius: 24px; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; text-align: center; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; outline: none; opacity: 0; transform: translateY(40px); }
+        .mood-card.visible { opacity: 1; transform: translateY(0); }
+        .mood-card-bg { position: absolute; inset: 0; border-radius: 24px; opacity: 0; transition: opacity 0.5s ease; z-index: 0; }
+        .mood-card[data-mood="happy"] .mood-card-bg { background: linear-gradient(135deg, rgba(246, 211, 101, 0.1), rgba(253, 160, 133, 0.1)); }
+        .mood-card[data-mood="heartbroken"] .mood-card-bg { background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); }
+        .mood-card[data-mood="romantic"] .mood-card-bg { background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1)); }
+        .mood-card[data-mood="peaceful"] .mood-card-bg { background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); }
+        .mood-card[data-mood="motivated"] .mood-card-bg { background: linear-gradient(135deg, rgba(250, 112, 154, 0.1), rgba(254, 225, 64, 0.1)); }
+        .mood-card[data-mood="nostalgic"] .mood-card-bg { background: linear-gradient(135deg, rgba(161, 140, 209, 0.1), rgba(251, 194, 235, 0.1)); }
+        .mood-card:hover .mood-card-bg, .mood-card:focus .mood-card-bg { opacity: 1; }
+        .mood-card:hover, .mood-card:focus { transform: translateY(-8px) scale(1.02); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+        .mood-ripple { position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); transform: translate(-50%, -50%); transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease; opacity: 0; z-index: 1; }
+        .mood-card:hover .mood-ripple { width: 300px; height: 300px; opacity: 1; }
+        .mood-icon-wrapper { position: relative; z-index: 2; margin-bottom: 16px; }
+        .mood-icon { font-size: 3rem; display: inline-block; transition: transform 0.3s ease; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2)); }
+        .mood-card:hover .mood-icon { transform: scale(1.2) rotate(5deg); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)); }
+        .mood-name { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; position: relative; z-index: 2; }
+        .mood-desc { font-size: 0.85rem; color: var(--text-secondary); font-weight: 300; font-style: italic; margin-bottom: 12px; position: relative; z-index: 2; }
+        .mood-song-count { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; position: relative; z-index: 2; }
+
+        /* Songs Section */
+        .songs-section { min-height: 100vh; padding-top: 100px; }
+        .songs-bg { transition: background 1s ease; }
+        .songs-bg.happy { background: linear-gradient(180deg, rgba(246, 211, 101, 0.05) 0%, var(--bg-primary) 50%); }
+        .songs-bg.heartbroken { background: linear-gradient(180deg, rgba(102, 126, 234, 0.05) 0%, var(--bg-primary) 50%); }
+        .songs-bg.romantic { background: linear-gradient(180deg, rgba(240, 147, 251, 0.05) 0%, var(--bg-primary) 50%); }
+        .songs-bg.peaceful { background: linear-gradient(180deg, rgba(79, 172, 254, 0.05) 0%, var(--bg-primary) 50%); }
+        .songs-bg.motivated { background: linear-gradient(180deg, rgba(250, 112, 154, 0.05) 0%, var(--bg-primary) 50%); }
+        .songs-bg.nostalgic { background: linear-gradient(180deg, rgba(161, 140, 209, 0.05) 0%, var(--bg-primary) 50%); }
+
+        .weather-effect { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .raindrop { position: absolute; width: 1px; height: 15px; background: linear-gradient(to bottom, transparent, rgba(102, 126, 234, 0.4)); animation: rain 1s linear infinite; }
+        @keyframes rain { 0% { transform: translateY(-20px); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+        .sunray { position: absolute; width: 2px; height: 100px; background: linear-gradient(to bottom, rgba(246, 211, 101, 0.3), transparent); transform-origin: top center; animation: sunray 4s ease-in-out infinite; }
+        @keyframes sunray { 0%, 100% { opacity: 0.3; transform: scaleY(1) rotate(0deg); } 50% { opacity: 0.6; transform: scaleY(1.2) rotate(2deg); } }
+        .firefly { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(250, 112, 154, 0.6); box-shadow: 0 0 10px rgba(250, 112, 154, 0.4); animation: firefly 6s ease-in-out infinite; }
+        @keyframes firefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; transform: translate(50px, -30px); } 50% { opacity: 0.5; transform: translate(100px, -60px); } 75% { opacity: 1; transform: translate(50px, -90px); } }
+        .star-particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(161, 140, 209, 0.5); animation: twinkle 3s ease-in-out infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
+
+        .songs-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 2; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-secondary); border-radius: 30px; cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; margin-bottom: 30px; transition: all 0.3s ease; backdrop-filter: blur(10px); }
+        .back-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); transform: translateX(-5px); }
+        .current-mood-display { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
+        .mood-emoji { font-size: 2.5rem; }
+        .mood-title { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+        .songs-subtitle { font-size: 1rem; color: var(--text-secondary); font-style: italic; font-weight: 300; }
+        .songs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        .song-card { position: relative; padding: 28px; border-radius: 20px; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--glass-shadow); cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; opacity: 0; transform: translateY(30px); }
+        .song-card.visible { opacity: 1; transform: translateY(0); }
+        .song-card:hover { transform: translateY(-6px); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+        .song-card-inner { position: relative; z-index: 2; }
+        .song-album-art { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; position: relative; overflow: hidden; }
+        .song-album-art.happy { background: linear-gradient(135deg, var(--mood-happy), var(--mood-happy-end)); }
+        .song-album-art.heartbroken { background: linear-gradient(135deg, var(--mood-heartbroken), var(--mood-heartbroken-end)); }
+        .song-album-art.romantic { background: linear-gradient(135deg, var(--mood-romantic), var(--mood-romantic-end)); }
+        .song-album-art.peaceful { background: linear-gradient(135deg, var(--mood-peaceful), var(--mood-peaceful-end)); }
+        .song-album-art.motivated { background: linear-gradient(135deg, var(--mood-motivated), var(--mood-motivated-end)); }
+        .song-album-art.nostalgic { background: linear-gradient(135deg, var(--mood-nostalgic), var(--mood-nostalgic-end)); }
+        .song-play-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.3); opacity: 0; transition: opacity 0.3s ease; font-size: 1.2rem; }
+        .song-card:hover .song-play-icon { opacity: 1; }
+        .song-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+        .song-movie { font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px; font-weight: 400; }
+        .song-year { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; }
+        .song-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .meta-tag { font-size: 0.7rem; padding: 3px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .song-description { font-size: 0.85rem; color: var(--text-secondary); font-style: italic; line-height: 1.6; font-weight: 300; }
+        .song-card-shimmer { position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent); transition: left 0.6s ease; z-index: 1; }
+        .song-card:hover .song-card-shimmer { left: 100%; }
+
+        /* Song Modal */
+        .song-modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; }
+        .song-modal.active { display: flex; }
+        .modal-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.4s ease; }
+        .song-modal.active .modal-overlay { opacity: 1; }
+        .modal-content { position: relative; width: calc(100% - 40px); max-width: 700px; max-height: 85vh; overflow-y: auto; border-radius: 24px; background: rgba(18, 18, 26, 0.95); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); transform: translateY(30px) scale(0.95); opacity: 0; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2; }
+        .song-modal.active .modal-content { transform: translateY(0) scale(1); opacity: 1; }
+        .modal-close { position: sticky; top: 16px; float: right; margin: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); font-size: 1rem; cursor: pointer; transition: all 0.3s ease; z-index: 10; }
+        .modal-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); transform: rotate(90deg); }
+        .modal-inner { padding: 40px; padding-top: 20px; }
+        .modal-header { display: flex; gap: 24px; margin-bottom: 32px; align-items: flex-start; }
+        .modal-album-art { width: 120px; height: 120px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+        .modal-song-info h2 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+        .modal-song-info .modal-movie { font-size: 1rem; color: var(--accent-gold); margin-bottom: 4px; }
+        .modal-song-info .modal-year { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+        .modal-credits { display: flex; flex-wrap: wrap; gap: 8px; }
+        .credit-tag { font-size: 0.75rem; padding: 4px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); }
+        .modal-section { margin-bottom: 28px; }
+        .modal-section-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--accent-gold); display: flex; align-items: center; gap: 8px; }
+        .modal-section-title .section-icon { font-size: 1rem; }
+        .lyrics-snippet { padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent-gold); font-family: var(--font-serif); font-style: italic; font-size: 1rem; line-height: 1.8; color: var(--text-secondary); }
+        .mood-reason { padding: 20px; border-radius: 16px; background: linear-gradient(135deg, rgba(212, 165, 116, 0.05), rgba(199, 125, 186, 0.05)); border: 1px solid rgba(212, 165, 116, 0.1); font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+        .trivia-text { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+
+        /* Mixer Section */
+        .mixer-section { background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); }
+        .mixer-container { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; position: relative; z-index: 2; }
+        .mixer-slot { width: 200px; height: 200px; border-radius: 24px; background: var(--glass-bg); border: 2px dashed var(--glass-border); display: flex; align-items: center; justify-content: center; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; }
+        .mixer-slot.filled { border-style: solid; border-color: var(--accent-gold); background: rgba(212, 165, 116, 0.05); }
+        .mixer-slot:hover { border-color: var(--accent-gold); transform: scale(1.03); }
+        .slot-placeholder { text-align: center; color: var(--text-muted); }
+        .slot-icon { display: block; font-size: 2rem; margin-bottom: 8px; opacity: 0.5; }
+        .slot-text { font-size: 0.85rem; }
+        .slot-content { text-align: center; }
+        .slot-mood-icon { font-size: 3rem; display: block; margin-bottom: 8px; }
+        .slot-mood-name { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
+        .mixer-operator { position: relative; }
+        .operator-circle { width: 50px; height: 50px; border-radius: 50%; background: rgba(212, 165, 116, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); display: flex; align-items: center; justify-content: center; }
+        .operator-symbol { font-size: 1.5rem; color: var(--accent-gold); font-weight: 300; }
+        .operator-pulse { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(212, 165, 116, 0.1); animation: operatorPulse 2s ease-in-out infinite; }
+        @keyframes operatorPulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.3); opacity: 0; } }
+        .mix-btn { display: block; margin: 0 auto; padding: 14px 40px; border: none; border-radius: 30px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose)); color: white; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .mix-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+        .mix-btn:not(:disabled):hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3); }
+        .mix-btn-glow { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); transform: translateX(-100%); transition: transform 0.6s ease; }
+        .mix-btn:hover .mix-btn-glow { transform: translateX(100%); }
+        .mixer-moods { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 50px; position: relative; z-index: 2; }
+        .mixer-mood-chip { padding: 10px 20px; border-radius: 20px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; }
+        .mixer-mood-chip:hover { border-color: var(--accent-gold); color: var(--text-primary); background: rgba(212, 165, 116, 0.1); }
+        .mixer-mood-chip.selected { border-color: var(--accent-gold); background: rgba(212, 165, 116, 0.15); color: var(--accent-gold); }
+        .mixer-result { max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; display: none; }
+        .mixer-result.visible { display: block; }
+        .result-header { text-align: center; margin-bottom: 30px; }
+        .result-title { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 8px; }
+        .result-desc { color: var(--text-secondary); font-style: italic; }
+        .result-songs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+        /* Timeline Section */
+        .timeline-section { background: var(--bg-primary); }
+        .timeline-container { max-width: 800px; margin: 0 auto; position: relative; padding-left: 40px; z-index: 2; }
+        .timeline-container::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, transparent, var(--accent-gold), var(--accent-rose), transparent); }
+        .timeline-item { position: relative; padding: 0 0 60px 40px; opacity: 0; transform: translateX(-30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .timeline-item.visible { opacity: 1; transform: translateX(0); }
+        .timeline-dot { position: absolute; left: -32px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-gold); border: 3px solid var(--bg-primary); box-shadow: 0 0 15px rgba(212, 165, 116, 0.3); z-index: 2; }
+        .timeline-dot.major { width: 18px; height: 18px; left: -34px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose)); }
+        .timeline-year { font-family: var(--font-serif); font-size: 0.85rem; color: var(--accent-gold); font-weight: 600; letter-spacing: 2px; margin-bottom: 8px; }
+        .timeline-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+        .timeline-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; }
+        .timeline-badge { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 0.7rem; margin-top: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+        .badge-award { background: rgba(246, 211, 101, 0.15); color: var(--mood-happy); border: 1px solid rgba(246, 211, 101, 0.2); }
+        .badge-milestone { background: rgba(240, 147, 251, 0.15); color: var(--mood-romantic); border: 1px solid rgba(240, 147, 251, 0.2); }
+        .badge-song { background: rgba(79, 172, 254, 0.15); color: var(--mood-peaceful); border: 1px solid rgba(79, 172, 254, 0.2); }
+
+        /* Gallery Section */
+        .gallery-section { background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        .gallery-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; background: var(--glass-bg); border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(30px); }
+        .gallery-item.visible { opacity: 1; transform: translateY(0); }
+        .gallery-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+        .gallery-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px; text-align: center; }
+        .gallery-visual { font-size: 3rem; opacity: 0.6; }
+        .gallery-caption { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+        .gallery-subcaption { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+        .gallery-item:nth-child(1) { background: linear-gradient(135deg, rgba(246, 211, 101, 0.08), rgba(253, 160, 133, 0.08)); }
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08)); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, rgba(240, 147, 251, 0.08), rgba(245, 87, 108, 0.08)); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, rgba(79, 172, 254, 0.08), rgba(0, 242, 254, 0.08)); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, rgba(250, 112, 154, 0.08), rgba(254, 225, 64, 0.08)); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, rgba(161, 140, 209, 0.08), rgba(251, 194, 235, 0.08)); }
+
+        /* Footer */
+        .site-footer { position: relative; z-index: 2; padding: 80px 20px; text-align: center; background: linear-gradient(180deg, var(--bg-secondary) 0%, #050508 100%); border-top: 1px solid rgba(255, 255, 255, 0.03); }
+        .footer-note { font-size: 2rem; color: var(--accent-gold); margin-bottom: 16px; animation: pulse-note 3s ease-in-out infinite; }
+        .footer-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; font-style: italic; margin-bottom: 12px; }
+        .footer-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 30px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 40px; }
+        .footer-link { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease; letter-spacing: 1px; }
+        .footer-link:hover { color: var(--accent-gold); }
+        .footer-credit { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .floating-nav { top: auto; bottom: 20px; }
+            .nav-links { display: none; }
+            .nav-inner { padding: 10px 20px; }
+            .logo-text { display: none; }
+            .btn-text { display: none; }
+            .random-emotion-btn { padding: 8px 12px; }
+            .mood-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .mood-card { padding: 28px 20px; }
+            .mood-icon { font-size: 2.2rem; }
+            .songs-grid { grid-template-columns: 1fr; }
+            .mixer-container { flex-direction: column; }
+            .mixer-slot { width: 160px; height: 160px; }
+            .hero-title { font-size: clamp(2rem, 8vw, 3.5rem); }
+            .cursor-glow, .cursor-trail { display: none; }
+            .modal-header { flex-direction: column; align-items: center; text-align: center; }
+            .modal-inner { padding: 24px; padding-top: 10px; }
+            .timeline-container { padding-left: 30px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .result-songs { grid-template-columns: 1fr; }
+            .image-frame { width: 130px; height: 130px; }
+        }
+        @media (max-width: 480px) {
+            .mood-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .mood-card { padding: 20px 14px; }
+            .mood-name { font-size: 1.1rem; }
+            .mood-desc { font-size: 0.75rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            .cursor-glow, .cursor-trail, #particleCanvas { display: none; }
+        }
+        .stagger-1 { transition-delay: 0.1s !important; }
+        .stagger-2 { transition-delay: 0.2s !important; }
+        .stagger-3 { transition-delay: 0.3s !important; }
+        .stagger-4 { transition-delay: 0.4s !important; }
+        .stagger-5 { transition-delay: 0.5s !important; }
+        .stagger-6 { transition-delay: 0.6s !important; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Ambient Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <span class="logo-note">♪</span>
+                <span class="logo-text">Shreya</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#moods" class="nav-link" data-section="moods">Moods</a>
+                <a href="#mixer" class="nav-link" data-section="mixer">Mixer</a>
+                <a href="#timeline" class="nav-link" data-section="timeline">Timeline</a>
+                <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+            </div>
+            <button class="random-emotion-btn" id="randomEmotionBtn" title="Random Emotion">
+                <span class="dice-icon">🎲</span>
+                <span class="btn-text">Surprise Me</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero / Landing -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg-layers">
+            <div class="gradient-layer gradient-1"></div>
+            <div class="gradient-layer gradient-2"></div>
+            <div class="gradient-layer gradient-3"></div>
+            <div class="floating-notes" id="floatingNotes"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-image-container">
+                <div class="image-frame">
+                    <div class="image-placeholder shreya-hero">
+                        <div class="placeholder-art">
+                            <div class="art-circle"></div>
+                            <div class="art-note">🎵</div>
+                            <span class="art-text">Shreya Ghoshal</span>
+                        </div>
+                    </div>
+                    <div class="image-glow"></div>
+                </div>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line title-line-1">
+                    <span class="word" style="--delay: 0">Every</span>
+                    <span class="word" style="--delay: 1">Song</span>
+                </span>
+                <span class="title-line title-line-2">
+                    <span class="word" style="--delay: 2">Tells</span>
+                    <span class="word" style="--delay: 3">a</span>
+                    <span class="word italic" style="--delay: 4">Story</span>
+                </span>
+            </h1>
+
+            <p class="hero-subtitle">Step into the world of India's Nightingale</p>
+
+            <div class="hero-question" id="heroQuestion">
+                <div class="question-glow"></div>
+                <h2 class="question-text">What are you feeling today?</h2>
+                <div class="question-underline"></div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span class="scroll-text">Scroll to explore</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Mood Selection -->
+    <section class="mood-section" id="moods">
+        <div class="section-bg mood-bg"></div>
+
+        <div class="section-header">
+            <span class="section-tag">Choose Your Emotion</span>
+            <h2 class="section-title">How Does Your Heart Feel?</h2>
+            <p class="section-subtitle">Let your emotions guide you through Shreya's magical world of melodies</p>
+        </div>
+
+        <div class="mood-grid" id="moodGrid">
+            <div class="mood-card" data-mood="happy" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">✨</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Happy</h3>
+                <p class="mood-desc">Sunshine in every note</p>
+                <div class="mood-song-count">12 songs</div>
+            </div>
+
+            <div class="mood-card" data-mood="heartbroken" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">💔</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Heartbroken</h3>
+                <p class="mood-desc">Tears that sing</p>
+                <div class="mood-song-count">10 songs</div>
+            </div>
+
+            <div class="mood-card" data-mood="romantic" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">🌹</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Romantic</h3>
+                <p class="mood-desc">Love in every breath</p>
+                <div class="mood-song-count">14 songs</div>
+            </div>
+
+            <div class="mood-card" data-mood="peaceful" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">🌙</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Peaceful</h3>
+                <p class="mood-desc">Calm like moonlight</p>
+                <div class="mood-song-count">8 songs</div>
+            </div>
+
+            <div class="mood-card" data-mood="motivated" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">🔥</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Motivated</h3>
+                <p class="mood-desc">Fire in your soul</p>
+                <div class="mood-song-count">8 songs</div>
+            </div>
+
+            <div class="mood-card" data-mood="nostalgic" tabindex="0">
+                <div class="mood-card-bg"></div>
+                <div class="mood-ripple"></div>
+                <div class="mood-icon-wrapper">
+                    <span class="mood-icon">📼</span>
+                    <div class="icon-particles"></div>
+                </div>
+                <h3 class="mood-name">Nostalgic</h3>
+                <p class="mood-desc">Echoes of yesterday</p>
+                <div class="mood-song-count">10 songs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Song Results (Dynamic) -->
+    <section class="songs-section" id="songs" style="display: none;">
+        <div class="section-bg songs-bg" id="songsBg"></div>
+        <div class="weather-effect" id="weatherEffect"></div>
+
+        <div class="songs-header">
+            <button class="back-btn" id="backToMoods">
+                <span>←</span> Back to Moods
+            </button>
+            <div class="current-mood-display" id="currentMoodDisplay">
+                <span class="mood-emoji" id="currentMoodEmoji"></span>
+                <h2 class="mood-title" id="currentMoodTitle"></h2>
+            </div>
+            <p class="songs-subtitle" id="songsSubtitle"></p>
+        </div>
+
+        <div class="songs-grid" id="songsGrid"></div>
+    </section>
+
+    <!-- Song Detail Modal -->
+    <div class="song-modal" id="songModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content" id="modalContent">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-inner" id="modalInner"></div>
+        </div>
+    </div>
+
+    <!-- Section 4: Mood Mixer -->
+    <section class="mixer-section" id="mixer">
+        <div class="section-bg mixer-bg"></div>
+
+        <div class="section-header">
+            <span class="section-tag">Experimental</span>
+            <h2 class="section-title">Mood Mixer</h2>
+            <p class="section-subtitle">Blend two emotions to discover hidden playlists that match the complexity of your heart</p>
+        </div>
+
+        <div class="mixer-container">
+            <div class="mixer-slot" id="mixerSlot1">
+                <div class="slot-placeholder">
+                    <span class="slot-icon">+</span>
+                    <span class="slot-text">First Mood</span>
+                </div>
+            </div>
+
+            <div class="mixer-operator">
+                <div class="operator-circle">
+                    <span class="operator-symbol">+</span>
+                </div>
+                <div class="operator-pulse"></div>
+            </div>
+
+            <div class="mixer-slot" id="mixerSlot2">
+                <div class="slot-placeholder">
+                    <span class="slot-icon">+</span>
+                    <span class="slot-text">Second Mood</span>
+                </div>
+            </div>
+
+            <button class="mix-btn" id="mixBtn" disabled>
+                <span class="mix-btn-text">Mix Emotions</span>
+                <div class="mix-btn-glow"></div>
+            </button>
+        </div>
+
+        <div class="mixer-moods" id="mixerMoods">
+            <button class="mixer-mood-chip" data-mood="happy">✨ Happy</button>
+            <button class="mixer-mood-chip" data-mood="heartbroken">💔 Heartbroken</button>
+            <button class="mixer-mood-chip" data-mood="romantic">🌹 Romantic</button>
+            <button class="mixer-mood-chip" data-mood="peaceful">🌙 Peaceful</button>
+            <button class="mixer-mood-chip" data-mood="motivated">🔥 Motivated</button>
+            <button class="mixer-mood-chip" data-mood="nostalgic">📼 Nostalgic</button>
+        </div>
+
+        <div class="mixer-result" id="mixerResult" style="display: none;">
+            <div class="result-header">
+                <h3 class="result-title" id="mixerResultTitle"></h3>
+                <p class="result-desc" id="mixerResultDesc"></p>
+            </div>
+            <div class="result-songs" id="mixerResultSongs"></div>
+        </div>
+    </section>
+
+    <!-- Section 5: Timeline of Magic -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-bg timeline-bg"></div>
+
+        <div class="section-header">
+            <span class="section-tag">Her Journey</span>
+            <h2 class="section-title">Timeline of Magic</h2>
+            <p class="section-subtitle">From a young prodigy to the Queen of Melody — every milestone is a masterpiece</p>
+        </div>
+
+        <div class="timeline-container" id="timelineContainer">
+            <!-- Timeline items populated by JS -->
+        </div>
+    </section>
+
+    <!-- Section 6: Memory Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-bg gallery-bg"></div>
+
+        <div class="section-header">
+            <span class="section-tag">Memories</span>
+            <h2 class="section-title">Moments in Melody</h2>
+            <p class="section-subtitle">Glimpses of a voice that touched millions of hearts</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items populated by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-note">♪</div>
+            <h3 class="footer-title">Every ending is a new beginning</h3>
+            <p class="footer-subtitle">Made with ♥ for the Queen of Melody</p>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/shreyaghoshal/" target="_blank" class="footer-link">Instagram</a>
+                <a href="https://twitter.com/shraborneo" target="_blank" class="footer-link">Twitter</a>
+                <a href="https://www.youtube.com/user/shraborneo" target="_blank" class="footer-link">YouTube</a>
+            </div>
+            <p class="footer-credit">A tribute to Shreya Ghoshal's timeless artistry</p>
+        </div>
+    </footer>
+
+    <!-- Audio Context for Sound Cues -->
+    <div id="audioContainer" style="display:none;"></div>
+
+    <script>
+        // ============================================
+        // SHREYA GHOSHAL - MELODY OF EMOTIONS
+        // Complete Interactive Application (Embedded)
+        // ============================================
+
+        // ============ DATA ============
+
+        const MOODS = {
+            happy: {
+                emoji: '✨',
+                name: 'Happy',
+                subtitle: 'Songs that make your heart dance with joy',
+                colors: ['#f6d365', '#fda085'],
+                weather: 'sunrays',
+                bgClass: 'happy'
+            },
+            heartbroken: {
+                emoji: '💔',
+                name: 'Heartbroken',
+                subtitle: 'Melodies that understand your tears',
+                colors: ['#667eea', '#764ba2'],
+                weather: 'rain',
+                bgClass: 'heartbroken'
+            },
+            romantic: {
+                emoji: '🌹',
+                name: 'Romantic',
+                subtitle: 'Love songs that make time stand still',
+                colors: ['#f093fb', '#f5576c'],
+                weather: 'fireflies',
+                bgClass: 'romantic'
+            },
+            peaceful: {
+                emoji: '🌙',
+                name: 'Peaceful',
+                subtitle: 'Serenity wrapped in melody',
+                colors: ['#4facfe', '#00f2fe'],
+                weather: 'stars',
+                bgClass: 'peaceful'
+            },
+            motivated: {
+                emoji: '🔥',
+                name: 'Motivated',
+                subtitle: 'Songs that ignite the fire within',
+                colors: ['#fa709a', '#fee140'],
+                weather: 'fireflies',
+                bgClass: 'motivated'
+            },
+            nostalgic: {
+                emoji: '📼',
+                name: 'Nostalgic',
+                subtitle: 'Echoes from a beautiful yesterday',
+                colors: ['#a18cd1', '#fbc2eb'],
+                weather: 'stars',
+                bgClass: 'nostalgic'
+            }
+        };
+
+        const SONGS = {
+            happy: [
+                {
+                    title: 'Nagada Sang Dhol',
+                    movie: 'Goliyon Ki Raasleela Ram-Leela',
+                    year: 2013,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Siddharth-Garima',
+                    description: 'A celebration of unbridled joy and festive energy that makes every fiber of your being want to dance.',
+                    lyrics: 'Nagada sang dhol baje\nDhol baje, dhol baje\nNagada sang dhol baje...',
+                    trivia: 'This Garba-inspired track became one of the biggest celebration songs of the decade. Shreya recorded it in one take, capturing raw festive energy.',
+                    moodReason: 'The infectious rhythm and Shreya\'s powerful vocals create an irresistible wave of happiness that\'s impossible not to move to.',
+                    albumArt: '🎭'
+                },
+                {
+                    title: 'Barso Re',
+                    movie: 'Guru',
+                    year: 2007,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'Like dancing in the first rain of the monsoon — pure, unbridled bliss.',
+                    lyrics: 'Barso re megha megha\nBarso re megha megha\nBarso re...',
+                    trivia: 'Shreya\'s rendition earned her the National Film Award for Best Female Playback Singer. A.R. Rahman specifically chose her for the song\'s emotional range.',
+                    moodReason: 'The soaring melody captures the ecstasy of letting go and embracing the moment, just like dancing in the rain.',
+                    albumArt: '🌧️'
+                },
+                {
+                    title: 'Deewani Mastani',
+                    movie: 'Bajirao Mastani',
+                    year: 2015,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Nasir Faraaz',
+                    description: 'Grand, euphoric, and intoxicatingly beautiful — a celebration of love\'s madness.',
+                    lyrics: 'Deewani mastani\nHo gayi mastani...',
+                    trivia: 'The song was filmed in an elaborate set costing over ₹5 crore. Shreya\'s voice perfectly matched the grandeur Bhansali envisioned.',
+                    moodReason: 'Its grand orchestration and Shreya\'s euphoric vocals create an atmosphere of magnificent joy and celebration.',
+                    albumArt: '👑'
+                },
+                {
+                    title: 'Dola Re Dola',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'The iconic duet that launched a legend — pure cinematic happiness.',
+                    lyrics: 'Dola re dola re dola\nDola re dola re dola\nDil dola re dola...',
+                    trivia: 'This was one of Shreya\'s earliest major Bollywood songs. The duet with Kavita Krishnamurthy became an instant classic and won the Filmfare Award.',
+                    moodReason: 'The playful interplay between two voices and the celebratory dance rhythm fills every listener with infectious joy.',
+                    albumArt: '💃'
+                },
+                {
+                    title: 'Chikni Chameli',
+                    movie: 'Agneepath',
+                    year: 2012,
+                    composer: 'Ajay-Atul',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'Sassy, spirited, and full of unapologetic fun — a party anthem.',
+                    lyrics: 'Chikni chameli chhup ke akeli\nKahan chali kahan chali...',
+                    trivia: 'Shreya showcased her versatility with this Lavani-inspired item number, proving she could rock any genre from classical to peppy.',
+                    moodReason: 'The high-energy beats and Shreya\'s playful delivery guarantee an instant mood lift.',
+                    albumArt: '🎉'
+                },
+                {
+                    title: 'Ghoomar',
+                    movie: 'Padmaavat',
+                    year: 2018,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'A.M. Turaz',
+                    description: 'A regal, swirling celebration of grace and tradition that lifts the spirit.',
+                    lyrics: 'Ghoomar ghoomar ghoome re\nThari jag mag jag mag jyoti...',
+                    trivia: 'Shreya trained with Rajasthani folk singers to perfect the folk nuances. The song went viral globally and was featured at international events.',
+                    moodReason: 'The circular, swirling melody mirrors the dance it\'s named after — impossible to hear without feeling elevated.',
+                    albumArt: '🪔'
+                },
+                {
+                    title: 'Manwa Laage',
+                    movie: 'Happy New Year',
+                    year: 2014,
+                    composer: 'Vishal-Shekhar',
+                    lyricist: 'Irshad Kamil',
+                    description: 'A breezy, feel-good melody about the simple joy of falling in love.',
+                    lyrics: 'Manwa laage, manwa laage\nMujhe rang de, mujhe rang de...',
+                    trivia: 'The duet with Arijit Singh became one of the most streamed romantic duets of 2014.',
+                    moodReason: 'Its light, airy melody and gentle vocals create a warm, fuzzy feeling of contentment and joy.',
+                    albumArt: '🌈'
+                },
+                {
+                    title: 'Lat Lag Gayee',
+                    movie: 'Race 2',
+                    year: 2013,
+                    composer: 'Pritam',
+                    lyricist: 'Irshad Kamil',
+                    description: 'Sizzling, fun, and full of attitude — a feel-good dance track.',
+                    lyrics: 'Lat lag gayee, haan lat lag gayee\nLat lag gayee...',
+                    trivia: 'Shreya and Benny Dayal created electric chemistry in this upbeat track that ruled party playlists.',
+                    moodReason: 'Pure fun energy that makes you want to get up and move.',
+                    albumArt: '🎵'
+                },
+                {
+                    title: 'Nagada Nagada',
+                    movie: 'Jab We Met',
+                    year: 2007,
+                    composer: 'Pritam',
+                    lyricist: 'Irshad Kamil',
+                    description: 'Carefree, youthful joy captured in a melody that feels like a road trip.',
+                    lyrics: 'Nagada nagada bajaa\nBajaa nagada nagada...',
+                    trivia: 'Part of the beloved Jab We Met soundtrack that became a generational favorite.',
+                    moodReason: 'The carefree spirit and rhythmic energy channel pure, uncomplicated happiness.',
+                    albumArt: '🚂'
+                },
+                {
+                    title: 'Pinga',
+                    movie: 'Bajirao Mastani',
+                    year: 2015,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Manoj Muntashir',
+                    description: 'A vibrant Maharashtrian folk-inspired duet that explodes with energy.',
+                    lyrics: 'Pinga ga pori pinga\nZad ga go jomala pinga...',
+                    trivia: 'Shreya and Vaishali Made\'s voices blended tradition with modernity. The dance video broke viewership records.',
+                    moodReason: 'The infectious Marathi folk rhythm and spirited vocals make it impossible not to feel happy.',
+                    albumArt: '🥁'
+                },
+                {
+                    title: 'Bairi Piya',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'Classical beauty meeting pure emotional expression — hauntingly uplifting.',
+                    lyrics: 'Bairi piya, bairi piya\nKaahe ko biyahi bides...',
+                    trivia: 'Shreya was only 18 when she recorded this classical masterpiece, stunning veteran musicians in the studio.',
+                    moodReason: 'The classical raga foundation creates a deep sense of fulfillment and elevated joy.',
+                    albumArt: '🎻'
+                },
+                {
+                    title: 'Ang Laga De',
+                    movie: 'Goliyon Ki Raasleela Ram-Leela',
+                    year: 2013,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Siddharth-Garima',
+                    description: 'Intense, passionate, and electrifying — joy born from passion.',
+                    lyrics: 'Ang laga de re\nMohe ang laga de re...',
+                    trivia: 'The raw, Rajasthani folk-influenced track showcased a side of Shreya fans rarely heard — fierce and untamed.',
+                    moodReason: 'The raw passionate energy and folk spirit create an exhilarating rush of emotion.',
+                    albumArt: '🔥'
+                }
+            ],
+            heartbroken: [
+                {
+                    title: 'Agar Tum Saath Ho',
+                    movie: 'Tamasha',
+                    year: 2015,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Irshad Kamil',
+                    description: 'The ache of love slipping away — a wound that sings.',
+                    lyrics: 'Agar tum saath ho\nToh mujhe kya kami hai\nAndheron se bhi guzar jaayenge...',
+                    trivia: 'Shreya and Arijit Singh recorded their parts separately, yet the emotional chemistry is palpable. Rahman called it one of his most personal compositions.',
+                    moodReason: 'It captures the exact moment when love is both present and fading — that bittersweet ache only the heartbroken truly understand.',
+                    albumArt: '🥀'
+                },
+                {
+                    title: 'Maar Dala',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'Pain dressed in beauty — the agony of unrequited love.',
+                    lyrics: 'Maar dala, maar dala\nHaye hum pe jahan ne\nMaar dala...',
+                    trivia: 'Shreya was nervous recording for the legendary Devdas. Her vulnerability became the song\'s greatest strength.',
+                    moodReason: 'The cry of Chandramukhi mirrors every heart that has loved without return.',
+                    albumArt: '🕯️'
+                },
+                {
+                    title: 'Sunn Raha Hai Na Tu (Female)',
+                    movie: 'Aashiqui 2',
+                    year: 2013,
+                    composer: 'Ankit Tiwari',
+                    lyricist: 'Sandeep Nath',
+                    description: 'A desperate plea to be heard by the one who matters most.',
+                    lyrics: 'Sunn raha hai na tu\nRo rahi hoon main\nKeh rahi hoon kuch\nKho rahi hoon main...',
+                    trivia: 'Shreya\'s female version added new emotional depth to an already heartbreaking song, making it one of the most-streamed sad songs.',
+                    moodReason: 'It gives voice to the silent suffering of trying to reach someone who has emotionally drifted away.',
+                    albumArt: '💧'
+                },
+                {
+                    title: 'Teri Meri',
+                    movie: 'Bodyguard',
+                    year: 2011,
+                    composer: 'Himesh Reshammiya',
+                    lyricist: 'Shabbir Ahmed',
+                    description: 'The eternal ache of a love story that transcends lifetimes.',
+                    lyrics: 'Teri meri, meri teri\nPrem kahani hai mushkil...',
+                    trivia: 'Despite being composed by Himesh Reshammiya, Shreya transformed it into something deeply classical and emotional.',
+                    moodReason: 'Its melancholic melody speaks to the soul about love that is destined but difficult — perfectly matching a heartbroken mood.',
+                    albumArt: '📖'
+                },
+                {
+                    title: 'Bin Tere',
+                    movie: 'I Hate Luv Storys',
+                    year: 2010,
+                    composer: 'Vishal-Shekhar',
+                    lyricist: 'Kumaar',
+                    description: 'The hollow emptiness when love walks away.',
+                    lyrics: 'Bin tere kya hai jeena\nBin tere kya hai jeena...',
+                    trivia: 'The song became an anthem for long-distance relationships and separations.',
+                    moodReason: 'It perfectly captures the void left behind when someone central to your world is gone.',
+                    albumArt: '🌑'
+                },
+                {
+                    title: 'Jadu Hai Nasha Hai',
+                    movie: 'Jism',
+                    year: 2003,
+                    composer: 'M.M. Kreem',
+                    lyricist: 'Sayeed Quadri',
+                    description: 'Intoxicating sadness — the addiction of painful love.',
+                    lyrics: 'Jadu hai nasha hai\nMadhoshiyan ye kaisi hai...',
+                    trivia: 'Shreya was only 19 when she recorded this sensuous, melancholic track that showcased her mature emotional range.',
+                    moodReason: 'It speaks to the paradox of heartbreak — knowing love is poison yet craving it still.',
+                    albumArt: '🍷'
+                },
+                {
+                    title: 'Laal Ishq',
+                    movie: 'Goliyon Ki Raasleela Ram-Leela',
+                    year: 2013,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Siddharth-Garima',
+                    description: 'Raw, bleeding love — the pain that burns like fire.',
+                    lyrics: 'Laal ishq laal ishq\nRang de maula ishq...',
+                    trivia: 'Arijit Singh and Shreya created a haunting atmosphere. Bhansali made them record at 2 AM for the right emotional ambience.',
+                    moodReason: 'The intensity of the Sufi-influenced composition mirrors the burning pain of passionate heartbreak.',
+                    albumArt: '🩸'
+                },
+                {
+                    title: 'Piyu Bole',
+                    movie: 'Parineeta',
+                    year: 2005,
+                    composer: 'Shantanu Moitra',
+                    lyricist: 'Swanand Kirkire',
+                    description: 'A gentle ache of separation from the beloved.',
+                    lyrics: 'Piyu bole piya bole\nPiyu bole piya bole...',
+                    trivia: 'The semi-classical composition earned widespread critical acclaim and showcased Shreya\'s versatility.',
+                    moodReason: 'Its gentle yearning perfectly mirrors the soft, persistent ache of missing someone deeply.',
+                    albumArt: '🎐'
+                },
+                {
+                    title: 'Judaai',
+                    movie: 'Badlapur',
+                    year: 2015,
+                    composer: 'Sachin-Jigar',
+                    lyricist: 'Priya Saraiya',
+                    description: 'The finality of separation — when goodbye becomes forever.',
+                    lyrics: 'Judaai judaai judaai\nHai ye meri judaai...',
+                    trivia: 'The dark, atmospheric track perfectly complemented the film\'s intense revenge narrative.',
+                    moodReason: 'It embodies the cold, hollow feeling when separation becomes permanent.',
+                    albumArt: '🌫️'
+                },
+                {
+                    title: 'Tujhme Rab Dikhta Hai (Female)',
+                    movie: 'Rab Ne Bana Di Jodi',
+                    year: 2008,
+                    composer: 'Salim-Sulaiman',
+                    lyricist: 'Jaideep Sahni',
+                    description: 'Devotional love tinged with the fear of losing everything.',
+                    lyrics: 'Tujhme rab dikhta hai\nYaara main kya karoon...',
+                    trivia: 'Shreya\'s version added vulnerability to Roop Kharel\'s male version, creating a complete emotional arc.',
+                    moodReason: 'The desperate devotion in her voice mirrors the fear of heartbreak even in the midst of love.',
+                    albumArt: '🙏'
+                }
+            ],
+            romantic: [
+                {
+                    title: 'Tujh Mein Rab Dikhta Hai',
+                    movie: 'Rab Ne Bana Di Jodi',
+                    year: 2008,
+                    composer: 'Salim-Sulaiman',
+                    lyricist: 'Jaideep Sahni',
+                    description: 'When love becomes devotion — seeing the divine in your beloved.',
+                    lyrics: 'Tujh mein rab dikhta hai\nYaara main kya karoon\nSajde sar jhukta hai\nYaara main kya karoon...',
+                    trivia: 'The song became a wedding anthem across India. Shreya\'s pure, devotional delivery made it feel like a prayer.',
+                    moodReason: 'It captures that transcendent moment when love feels sacred — perfect for when your heart is full of romance.',
+                    albumArt: '✨'
+                },
+                {
+                    title: 'Jaadu Hai Nasha Hai',
+                    movie: 'Jism',
+                    year: 2003,
+                    composer: 'M.M. Kreem',
+                    lyricist: 'Sayeed Quadri',
+                    description: 'Intoxicating, sensuous romance that lingers like perfume.',
+                    lyrics: 'Jaadu hai nasha hai\nMadhoshiyan ye kaisi hai...',
+                    trivia: 'One of her earliest sensuous tracks, establishing Shreya as a singer capable of deep emotional expression beyond her years.',
+                    moodReason: 'The intoxicating melody and breathy vocals create an atmosphere of deep romantic enchantment.',
+                    albumArt: '🌹'
+                },
+                {
+                    title: 'Saibo',
+                    movie: 'Shor in the City',
+                    year: 2011,
+                    composer: 'Sachin-Jigar',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'Simple, heartfelt love wrapped in the warmth of a Gujarati breeze.',
+                    lyrics: 'Saibo, mara man ma basiya\nSaibo, tara man ma basiya...',
+                    trivia: 'The Gujarati folk-influenced track became a surprise hit and is considered one of the most underrated romantic songs of Indian cinema.',
+                    moodReason: 'Its innocent simplicity captures the purest form of romantic love — unpretentious and deeply felt.',
+                    albumArt: '🌻'
+                },
+                {
+                    title: 'Prem Ratan Dhan Payo',
+                    movie: 'Prem Ratan Dhan Payo',
+                    year: 2015,
+                    composer: 'Himesh Reshammiya',
+                    lyricist: 'Irshad Kamil',
+                    description: 'Grand, sweeping romance with traditional Indian splendor.',
+                    lyrics: 'Prem ratan dhan payo\nMaine prem ratan dhan payo...',
+                    trivia: 'The title track broke YouTube records upon release. Shreya\'s duet with Palak Muchhal was ethereal.',
+                    moodReason: 'The grand, Rajasthani-flavored romance sweeps you into a world of fairy-tale love.',
+                    albumArt: '💎'
+                },
+                {
+                    title: 'Tere Bin',
+                    movie: 'Wazir',
+                    year: 2016,
+                    composer: 'Shantanu Moitra',
+                    lyricist: 'Vidhu Vinod Chopra',
+                    description: 'The depth of love that makes separation unbearable.',
+                    lyrics: 'Tere bin jiya na laage\nJiya na laage...',
+                    trivia: 'The hauntingly beautiful track was composed to capture love that transcends physical presence.',
+                    moodReason: 'It speaks to love so deep that the beloved\'s absence creates a physical ache — the hallmark of true romance.',
+                    albumArt: '🌊'
+                },
+                {
+                    title: 'Jaane De',
+                    movie: 'Qarib Qarib Singlle',
+                    year: 2017,
+                    composer: 'Vishal Mishra',
+                    lyricist: 'Raj Shekhar',
+                    description: 'Letting love flow naturally, like a river finding its way.',
+                    lyrics: 'Jaane de na mujhe jaane de\nGham se tere jaane de...',
+                    trivia: 'Shreya\'s solo performance turned this into one of the most recommended romantic songs of 2017.',
+                    moodReason: 'Its free-flowing melody captures the beautiful surrender of falling in love without resistance.',
+                    albumArt: '🦋'
+                },
+                {
+                    title: 'Mere Dholna',
+                    movie: 'Bhool Bhulaiyaa',
+                    year: 2007,
+                    composer: 'Pritam',
+                    lyricist: 'Sameer',
+                    description: 'Classical romance at its most graceful and enchanting.',
+                    lyrics: 'Mere dholna sun\nMere dholna sun...',
+                    trivia: 'Shreya\'s classical prowess shines in this song based on Raga Yaman, later sampled by international artists.',
+                    moodReason: 'The classical melody creates a timeless romantic atmosphere, like a love story from another era.',
+                    albumArt: '🕊️'
+                },
+                {
+                    title: 'Saans',
+                    movie: 'Jab Tak Hai Jaan',
+                    year: 2012,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'Love as essential as breathing — delicate, vital, and beautiful.',
+                    lyrics: 'Jab tak hai jaan\nJab tak hai jaan...',
+                    trivia: 'One of the last songs composed for Yash Chopra. Rahman and Shreya created magic honoring the legendary filmmaker\'s romantic vision.',
+                    moodReason: 'The gentle, breathing quality of the melody makes love feel as natural and essential as air.',
+                    albumArt: '💫'
+                },
+                {
+                    title: 'Zehnaseeb',
+                    movie: 'Hasee Toh Phasee',
+                    year: 2014,
+                    composer: 'Vishal-Shekhar',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'The serendipity of finding love where you least expected it.',
+                    lyrics: 'Zehnaseeb\nTum ho meri zehnaseeb...',
+                    trivia: 'The song beautifully captured the quirky, unexpected romance of the film.',
+                    moodReason: 'It celebrates the beautiful surprise of love — when the right person shows up unexpectedly.',
+                    albumArt: '🌟'
+                },
+                {
+                    title: 'Sun Saathiya',
+                    movie: 'ABCD 2',
+                    year: 2015,
+                    composer: 'Sachin-Jigar',
+                    lyricist: 'Priya Saraiya & Vayu',
+                    description: 'Dreamy, modern romance that floats on cloud nine.',
+                    lyrics: 'Sun saathiya, mahiya\nTere bin lamhein hain adhure...',
+                    trivia: 'This became one of the most viral Bollywood songs on social media, with countless covers worldwide.',
+                    moodReason: 'The dreamy, floating melody captures the giddy, breathless feeling of new love.',
+                    albumArt: '☁️'
+                },
+                {
+                    title: 'Silsila Ye Chahat Ka',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'An eternal chain of desire — classical romance at its finest.',
+                    lyrics: 'Silsila ye chahat ka\nNa khatam kabhi hona...',
+                    trivia: 'The elaborate Kathak-inspired sequence remains one of the most visually stunning romantic scenes in Indian cinema.',
+                    moodReason: 'The classical grandeur and lyrical beauty create an atmosphere of deep, timeless romance.',
+                    albumArt: '💝'
+                },
+                {
+                    title: 'Rasiya (Brahmāstra)',
+                    movie: 'Brahmāstra: Part One – Shiva',
+                    year: 2022,
+                    composer: 'Pritam',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'A modern love anthem wrapped in folk mysticism.',
+                    lyrics: 'Rasiya mera rasiya\nTu hi mera rasiya...',
+                    trivia: 'Shreya\'s voice added authenticity to the folk-inspired love song in one of Bollywood\'s biggest productions.',
+                    moodReason: 'The folk-modern fusion captures the eternal nature of romantic love — old as time, fresh as the dawn.',
+                    albumArt: '🔮'
+                },
+                {
+                    title: 'Pal',
+                    movie: 'Jalebi',
+                    year: 2018,
+                    composer: 'Javed-Mohsin',
+                    lyricist: 'Rashmi Virag',
+                    description: 'Holding on to every moment of love as if it might vanish.',
+                    lyrics: 'Pal ek pal mein hi\nTham sa gaya...',
+                    trivia: 'The duet with Arijit Singh became a modern romantic classic.',
+                    moodReason: 'It captures the bittersweet beauty of romantic moments you wish would last forever.',
+                    albumArt: '⏳'
+                },
+                {
+                    title: 'Manwa Laage',
+                    movie: 'Happy New Year',
+                    year: 2014,
+                    composer: 'Vishal-Shekhar',
+                    lyricist: 'Irshad Kamil',
+                    description: 'A tender confession of falling deeply, hopelessly in love.',
+                    lyrics: 'Manwa laage, manwa laage\nMujhe rang de...',
+                    trivia: 'Arijit Singh and Shreya\'s duet chemistry makes this one of the most replayed romantic duets.',
+                    moodReason: 'The soft, warm melody is like a gentle hug — perfect for when love fills your entire being.',
+                    albumArt: '🎨'
+                }
+            ],
+            peaceful: [
+                {
+                    title: 'Jaadu Hai Nasha Hai',
+                    movie: 'Jism',
+                    year: 2003,
+                    composer: 'M.M. Kreem',
+                    lyricist: 'Sayeed Quadri',
+                    description: 'A tranquil, hypnotic melody that lulls the mind into serenity.',
+                    lyrics: 'Jaadu hai nasha hai\nMadhoshiyan ye kaisi hai...',
+                    trivia: 'The minimalistic arrangement lets Shreya\'s voice take center stage, creating an almost meditative experience.',
+                    moodReason: 'The slow, hypnotic melody acts like a lullaby for the restless mind.',
+                    albumArt: '🌙'
+                },
+                {
+                    title: 'Piyu Bole',
+                    movie: 'Parineeta',
+                    year: 2005,
+                    composer: 'Shantanu Moitra',
+                    lyricist: 'Swanand Kirkire',
+                    description: 'Gentle as a morning breeze — classical beauty in simplicity.',
+                    lyrics: 'Piyu bole piya bole\nPiya bole piya bole...',
+                    trivia: 'Based on Raga Pahadi, this semi-classical gem won praise from both Bollywood fans and classical music purists.',
+                    moodReason: 'The raga-based melody and gentle tempo create a meditative calm that soothes the soul.',
+                    albumArt: '🪷'
+                },
+                {
+                    title: 'Tere Bina',
+                    movie: 'Guru',
+                    year: 2007,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'Like watching a sunset — warm, contemplative, and soul-stirring.',
+                    lyrics: 'Tere bina beswaadi beswaadi ratiyaan\nTere bina neendein nahi aati...',
+                    trivia: 'A.R. Rahman and Shreya created one of Bollywood\'s most serene compositions. It\'s frequently used in relaxation playlists globally.',
+                    moodReason: 'The gentle melody and Shreya\'s tender delivery create an oasis of calm — perfect for quiet reflection.',
+                    albumArt: '🌅'
+                },
+                {
+                    title: 'Saans (Reprise)',
+                    movie: 'Jab Tak Hai Jaan',
+                    year: 2012,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'A whispered prayer of love — delicate as morning mist.',
+                    lyrics: 'Jab tak hai jaan, jab tak hai jaan...',
+                    trivia: 'This stripped-down version showcases the raw beauty of Rahman\'s composition and Shreya\'s vocal control.',
+                    moodReason: 'The minimalistic arrangement creates space for silence between notes — the definition of musical peace.',
+                    albumArt: '🍃'
+                },
+                {
+                    title: 'Mere Dholna',
+                    movie: 'Bhool Bhulaiyaa',
+                    year: 2007,
+                    composer: 'Pritam',
+                    lyricist: 'Sameer',
+                    description: 'Classical serenity that transports you to a moonlit palace.',
+                    lyrics: 'Mere dholna sun\nMere dholna sun...',
+                    trivia: 'The classical base makes this one of the most technically accomplished songs in Shreya\'s discography.',
+                    moodReason: 'The meditative classical raga structure naturally calms the mind and centers the spirit.',
+                    albumArt: '🏛️'
+                },
+                {
+                    title: 'Tum Hi Ho (Female Cover Feel)',
+                    movie: 'Various Live Performances',
+                    year: 2013,
+                    composer: 'Mithoon',
+                    lyricist: 'Mithoon',
+                    description: 'Shreya\'s live renditions of this classic add ethereal peace.',
+                    lyrics: 'Tum hi ho, ab tum hi ho\nZindagi ab tum hi ho...',
+                    trivia: 'Shreya\'s live performances of this song often bring audiences to tears with her emotional depth.',
+                    moodReason: 'The devotional quality of Shreya\'s voice turns this into a meditative experience.',
+                    albumArt: '🎤'
+                },
+                {
+                    title: 'Saibo',
+                    movie: 'Shor in the City',
+                    year: 2011,
+                    composer: 'Sachin-Jigar',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'Simple, folk-inspired peace — like sitting by a village well at dawn.',
+                    lyrics: 'Saibo, mara man ma basiya...',
+                    trivia: 'The Gujarati folk influence gives this song an earthy, grounded quality that sets it apart.',
+                    moodReason: 'Its folk simplicity creates the kind of peace you feel in nature — uncomplicated and pure.',
+                    albumArt: '🌾'
+                },
+                {
+                    title: 'Ami Je Tomar',
+                    movie: 'Bhool Bhulaiyaa',
+                    year: 2007,
+                    composer: 'Pritam',
+                    lyricist: 'Sameer',
+                    description: 'A Bengali lullaby of the soul — hauntingly serene.',
+                    lyrics: 'Ami je tomar, ami je tomar\nShudhu je tomar...',
+                    trivia: 'The Bengali lyrics added another layer of mystique to the film\'s supernatural narrative.',
+                    moodReason: 'The haunting Bengali melody creates a dreamlike state of peaceful contemplation.',
+                    albumArt: '🌌'
+                }
+            ],
+            motivated: [
+                {
+                    title: 'Nagada Sang Dhol',
+                    movie: 'Goliyon Ki Raasleela Ram-Leela',
+                    year: 2013,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Siddharth-Garima',
+                    description: 'When the drums call, you rise — pure warrior energy.',
+                    lyrics: 'Nagada sang dhol baje\nDhol baje, dhol baje...',
+                    trivia: 'The energetic Garba rhythm has been used in workout playlists worldwide.',
+                    moodReason: 'The relentless drumbeat and Shreya\'s powerful voice create unstoppable momentum.',
+                    albumArt: '🥁'
+                },
+                {
+                    title: 'Chikni Chameli',
+                    movie: 'Agneepath',
+                    year: 2012,
+                    composer: 'Ajay-Atul',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'Unapologetic attitude and fierce energy — own your power.',
+                    lyrics: 'Chikni chameli chhup ke akeli...',
+                    trivia: 'The Lavani-inspired track proved Shreya could deliver power-packed performances beyond gentle melodies.',
+                    moodReason: 'The fierce energy and bold attitude are perfect for channeling your inner strength.',
+                    albumArt: '⚡'
+                },
+                {
+                    title: 'Deewani Mastani',
+                    movie: 'Bajirao Mastani',
+                    year: 2015,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Nasir Faraaz',
+                    description: 'Grand ambition meeting unstoppable passion — be fearless.',
+                    lyrics: 'Deewani mastani, ho gayi mastani...',
+                    trivia: 'The grand orchestration used over 100 musicians, creating one of Bollywood\'s most magnificent soundscapes.',
+                    moodReason: 'The sheer grandeur and ambition of the track motivate you to dream bigger.',
+                    albumArt: '🏰'
+                },
+                {
+                    title: 'Ghoomar',
+                    movie: 'Padmaavat',
+                    year: 2018,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'A.M. Turaz',
+                    description: 'Grace under pressure — the strength in elegance.',
+                    lyrics: 'Ghoomar ghoomar ghoome re...',
+                    trivia: 'The song represents Queen Padmavati\'s grace and strength — a warrior queen who never lost her dignity.',
+                    moodReason: 'It reminds you that true strength lies in grace and perseverance, not just aggression.',
+                    albumArt: '👸'
+                },
+                {
+                    title: 'Pinga',
+                    movie: 'Bajirao Mastani',
+                    year: 2015,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Manoj Muntashir',
+                    description: 'Two powerful women celebrating strength — fierce and free.',
+                    lyrics: 'Pinga ga pori pinga...',
+                    trivia: 'The song celebrates the power dynamics between Mastani and Kashibai — strength in different forms.',
+                    moodReason: 'The competitive energy between two powerful voices ignites your own inner fire.',
+                    albumArt: '💪'
+                },
+                {
+                    title: 'Dola Re Dola',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'A legendary duel of voices — when excellence meets excellence.',
+                    lyrics: 'Dola re dola re dola...',
+                    trivia: 'This song established Shreya as a force at just 18 years old, performing alongside Kavita Krishnamurthy.',
+                    moodReason: 'Watching two legends create magic together reminds you to aim for greatness.',
+                    albumArt: '🎭'
+                },
+                {
+                    title: 'Barso Re',
+                    movie: 'Guru',
+                    year: 2007,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'Breaking free — dancing in defiance of everything holding you back.',
+                    lyrics: 'Barso re megha megha...',
+                    trivia: 'The National Award-winning song represents liberation — Vidya Balan\'s character breaking free from constraints.',
+                    moodReason: 'It captures the exhilaration of breaking free from limitations — pure motivational energy.',
+                    albumArt: '🌊'
+                },
+                {
+                    title: 'Ang Laga De',
+                    movie: 'Goliyon Ki Raasleela Ram-Leela',
+                    year: 2013,
+                    composer: 'Sanjay Leela Bhansali',
+                    lyricist: 'Siddharth-Garima',
+                    description: 'Raw, untamed passion — the fire that refuses to be contained.',
+                    lyrics: 'Ang laga de re\nMohe ang laga de re...',
+                    trivia: 'The raw folk energy of this track is unmatched — Shreya said it was one of the most physically demanding recordings.',
+                    moodReason: 'The raw, unbridled passion in every note fuels your own determination.',
+                    albumArt: '🔥'
+                }
+            ],
+            nostalgic: [
+                {
+                    title: 'Dola Re Dola',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'Where it all began — the song that introduced a generation to Shreya.',
+                    lyrics: 'Dola re dola re dola\nDil dola re dola...',
+                    trivia: 'This was many listeners\' first encounter with Shreya\'s voice. It was featured in the grand Devdas — a film that defined early 2000s Bollywood.',
+                    moodReason: 'For millions, this was the first Shreya Ghoshal song they ever heard — a gateway to decades of beautiful music.',
+                    albumArt: '📽️'
+                },
+                {
+                    title: 'Bairi Piya',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'The classical roots that remind us of simpler times.',
+                    lyrics: 'Bairi piya, bairi piya\nKaahe ko biyahi bides...',
+                    trivia: 'Shreya\'s debut in Bollywood showed the world that a teenager could master the depth of classical music.',
+                    moodReason: 'Its classical foundation connects us to musical traditions passed down through generations.',
+                    albumArt: '🎶'
+                },
+                {
+                    title: 'Teri Ore',
+                    movie: 'Singh Is Kinng',
+                    year: 2008,
+                    composer: 'Pritam',
+                    lyricist: 'Irshad Kamil',
+                    description: 'Late 2000s Bollywood — warm summer evenings and carefree hearts.',
+                    lyrics: 'Teri ore, teri ore\nHai rabba, teri ore...',
+                    trivia: 'This song defined the romantic sound of 2008 Bollywood and was played at every college fest that year.',
+                    moodReason: 'It instantly transports you back to the late 2000s — a time many remember with deep fondness.',
+                    albumArt: '🌅'
+                },
+                {
+                    title: 'Piyu Bole',
+                    movie: 'Parineeta',
+                    year: 2005,
+                    composer: 'Shantanu Moitra',
+                    lyricist: 'Swanand Kirkire',
+                    description: 'The elegance of old Calcutta — a bygone era of grace.',
+                    lyrics: 'Piyu bole piya bole...',
+                    trivia: 'Set in 1960s Calcutta, the song\'s period charm added to its nostalgic appeal.',
+                    moodReason: 'The period setting and classical melody transport you to a more graceful, slower time.',
+                    albumArt: '🏛️'
+                },
+                {
+                    title: 'Jadu Hai Nasha Hai',
+                    movie: 'Jism',
+                    year: 2003,
+                    composer: 'M.M. Kreem',
+                    lyricist: 'Sayeed Quadri',
+                    description: 'Early 2000s midnight radio — when songs played on the radio felt like secrets.',
+                    lyrics: 'Jadu hai nasha hai\nMadhoshiyan ye kaisi hai...',
+                    trivia: 'This was a late-night radio staple in 2003-04, and hearing it now instantly brings back those midnight FM memories.',
+                    moodReason: 'It belongs to an era of CD players and late-night radio — simpler times we deeply miss.',
+                    albumArt: '📻'
+                },
+                {
+                    title: 'Silsila Ye Chahat Ka',
+                    movie: 'Devdas',
+                    year: 2002,
+                    composer: 'Ismail Darbar',
+                    lyricist: 'Nusrat Badr',
+                    description: 'Grand old Bollywood at its finest — when films were larger than life.',
+                    lyrics: 'Silsila ye chahat ka na khatam...',
+                    trivia: 'Devdas represented the peak of Bollywood\'s grandiose filmmaking — an era many look back on with longing.',
+                    moodReason: 'It represents a golden era of Bollywood grandeur that we look back on with deep nostalgia.',
+                    albumArt: '🎬'
+                },
+                {
+                    title: 'Tere Bin (Remix Feel)',
+                    movie: 'Bas Ek Pal',
+                    year: 2006,
+                    composer: 'Mithoon',
+                    lyricist: 'Sayeed Quadri',
+                    description: 'Mid-2000s yearning — when every sad song felt personally written for you.',
+                    lyrics: 'Tere bin main yun kaise jiya\nKaise jiya tere bin...',
+                    trivia: 'The original by Atif Aslam was a monster hit. Shreya\'s live renditions added another dimension to this classic.',
+                    moodReason: 'This song defined a generation\'s idea of romantic longing — a sound that instantly brings back memories.',
+                    albumArt: '📱'
+                },
+                {
+                    title: 'Barso Re',
+                    movie: 'Guru',
+                    year: 2007,
+                    composer: 'A.R. Rahman',
+                    lyricist: 'Gulzar',
+                    description: 'The monsoon of 2007 — when this song played in every car and every heart.',
+                    lyrics: 'Barso re megha megha...',
+                    trivia: 'This song was the soundtrack of India\'s monsoon season in 2007 — forever linked to rain and memories.',
+                    moodReason: 'It brings back the specific feeling of driving through rain with this song on — a memory frozen in time.',
+                    albumArt: '🌧️'
+                },
+                {
+                    title: 'Saibo',
+                    movie: 'Shor in the City',
+                    year: 2011,
+                    composer: 'Sachin-Jigar',
+                    lyricist: 'Amitabh Bhattacharya',
+                    description: 'Hidden gem from simpler times — the song you discovered and kept as your own.',
+                    lyrics: 'Saibo, mara man ma basiya...',
+                    trivia: 'A small-budget film produced one of the most enduring songs — proof that magic doesn\'t need a big stage.',
+                    moodReason: 'The kind of hidden gem that makes you think of the person who first shared it with you.',
+                    albumArt: '💌'
+                },
+                {
+                    title: 'Mere Dholna',
+                    movie: 'Bhool Bhulaiyaa',
+                    year: 2007,
+                    composer: 'Pritam',
+                    lyricist: 'Sameer',
+                    description: 'The magical haunting melody that defined a movie and an era.',
+                    lyrics: 'Mere dholna sun, mere dholna...',
+                    trivia: 'The song\'s association with the film\'s supernatural twist made it unforgettable — every Indian 2000s kid remembers this.',
+                    moodReason: 'An entire generation grew up with this song — it\'s woven into the fabric of collective memory.',
+                    albumArt: '👻'
+                }
+            ]
+        };
+
+        const MOOD_MIXER_COMBOS = {
+            'happy+heartbroken': {
+                name: 'Bittersweet',
+                emoji: '🌧️☀️',
+                description: 'Songs that make you smile through tears — the beautiful complexity of human emotion.',
+                songs: ['Agar Tum Saath Ho', 'Pal', 'Tere Bina', 'Saibo']
+            },
+            'happy+romantic': {
+                name: 'Euphoric Love',
+                emoji: '💕✨',
+                description: 'The intoxicating high of love — when happiness and romance merge into pure bliss.',
+                songs: ['Manwa Laage', 'Sun Saathiya', 'Tujh Mein Rab Dikhta Hai', 'Zehnaseeb']
+            },
+            'happy+peaceful': {
+                name: 'Serene Joy',
+                emoji: '🌸🌙',
+                description: 'Quiet contentment — the gentle happiness of a peaceful heart.',
+                songs: ['Saibo', 'Piyu Bole', 'Tere Bina', 'Manwa Laage']
+            },
+            'happy+motivated': {
+                name: 'Unstoppable',
+                emoji: '🚀✨',
+                description: 'Pure adrenaline joy — when confidence meets celebration.',
+                songs: ['Nagada Sang Dhol', 'Ghoomar', 'Chikni Chameli', 'Barso Re']
+            },
+            'happy+nostalgic': {
+                name: 'Golden Memories',
+                emoji: '📸✨',
+                description: 'Remembering the good times — nostalgia wrapped in warmth.',
+                songs: ['Dola Re Dola', 'Barso Re', 'Teri Ore', 'Saibo']
+            },
+            'heartbroken+romantic': {
+                name: 'Tragic Love',
+                emoji: '🥀💔',
+                description: 'The exquisite pain of loving too deeply — when romance becomes ache.',
+                songs: ['Agar Tum Saath Ho', 'Laal Ishq', 'Teri Meri', 'Judaai']
+            },
+            'heartbroken+peaceful': {
+                name: 'Healing',
+                emoji: '🩹🌙',
+                description: 'Finding peace after the storm — the gentle process of mending.',
+                songs: ['Tere Bina', 'Piyu Bole', 'Agar Tum Saath Ho', 'Saans']
+            },
+            'heartbroken+motivated': {
+                name: 'Rising Phoenix',
+                emoji: '🔥💔',
+                description: 'Turning pain into power — heartbreak as fuel for greatness.',
+                songs: ['Laal Ishq', 'Ang Laga De', 'Barso Re', 'Judaai']
+            },
+            'heartbroken+nostalgic': {
+                name: 'Beautiful Pain',
+                emoji: '🥀📼',
+                description: 'Missing what was — the ache of memories you can\'t relive.',
+                songs: ['Agar Tum Saath Ho', 'Jadu Hai Nasha Hai', 'Teri Meri', 'Piyu Bole']
+            },
+            'romantic+peaceful': {
+                name: 'Moonlit Love',
+                emoji: '🌹🌙',
+                description: 'Love in its most tender form — quiet, deep, and infinite.',
+                songs: ['Tere Bina', 'Saans', 'Saibo', 'Piyu Bole']
+            },
+            'romantic+motivated': {
+                name: 'Passionate Fire',
+                emoji: '🌹🔥',
+                description: 'Love that empowers — when romance becomes your greatest strength.',
+                songs: ['Deewani Mastani', 'Ang Laga De', 'Laal Ishq', 'Pinga']
+            },
+            'romantic+nostalgic': {
+                name: 'First Love',
+                emoji: '🌹📼',
+                description: 'Remembering the one who taught you what love means.',
+                songs: ['Teri Ore', 'Tujh Mein Rab Dikhta Hai', 'Jadu Hai Nasha Hai', 'Silsila Ye Chahat Ka']
+            },
+            'peaceful+motivated': {
+                name: 'Zen Warrior',
+                emoji: '🧘🔥',
+                description: 'Calm determination — the strength found in stillness.',
+                songs: ['Ghoomar', 'Barso Re', 'Mere Dholna', 'Tere Bina']
+            },
+            'peaceful+nostalgic': {
+                name: 'Twilight Memories',
+                emoji: '🌙📼',
+                description: 'Peacefully revisiting the past — memories like gentle waves.',
+                songs: ['Piyu Bole', 'Mere Dholna', 'Bairi Piya', 'Saibo']
+            },
+            'motivated+nostalgic': {
+                name: 'Legacy',
+                emoji: '🔥📼',
+                description: 'Drawing strength from where you\'ve been — the past fueling the future.',
+                songs: ['Dola Re Dola', 'Barso Re', 'Nagada Sang Dhol', 'Ghoomar']
+            }
+        };
+
+        const TIMELINE_DATA = [
+            {
+                year: '1984',
+                title: 'Born to Sing',
+                description: 'Shreya Ghoshal was born on March 12, 1984, in Baharampur, West Bengal. She began learning music at the age of four.',
+                badge: 'milestone',
+                major: true
+            },
+            {
+                year: '2000',
+                title: 'Sa Re Ga Ma Pa Champion',
+                description: 'At 16, Shreya won the Sa Re Ga Ma Pa children\'s competition, catching the attention of filmmaker Sanjay Leela Bhansali.',
+                badge: 'award',
+                major: true
+            },
+            {
+                year: '2002',
+                title: 'Devdas — A Star is Born',
+                description: 'Debuted with four songs in Devdas including "Bairi Piya" and "Dola Re Dola". Won the National Film Award and Filmfare Award at age 18.',
+                badge: 'milestone',
+                major: true
+            },
+            {
+                year: '2003',
+                title: 'Jism & Establishing Range',
+                description: 'Songs like "Jaadu Hai Nasha Hai" showcased her versatility beyond classical music, proving she could deliver sensuous, modern tracks.',
+                badge: 'song',
+                major: false
+            },
+            {
+                year: '2005',
+                title: 'Parineeta & Classical Grace',
+                description: '"Piyu Bole" established her as the go-to voice for semi-classical compositions in Bollywood.',
+                badge: 'song',
+                major: false
+            },
+            {
+                year: '2007',
+                title: 'Guru & National Award',
+                description: '"Barso Re" from Guru won her second National Film Award. Also delivered the iconic "Mere Dholna" from Bhool Bhulaiyaa.',
+                badge: 'award',
+                major: true
+            },
+            {
+                year: '2008',
+                title: 'Rab Ne Bana Di Jodi',
+                description: '"Tujh Mein Rab Dikhta Hai" became a wedding anthem across India and one of Bollywood\'s most beloved romantic songs.',
+                badge: 'song',
+                major: false
+            },
+            {
+                year: '2012',
+                title: 'Jab Tak Hai Jaan & Agneepath',
+                description: 'Delivered the ethereal "Saans" for Yash Chopra\'s last film and the fiery "Chikni Chameli" — showing incredible range in a single year.',
+                badge: 'milestone',
+                major: false
+            },
+            {
+                year: '2013',
+                title: 'Ram-Leela — A Career Peak',
+                description: 'Multiple iconic tracks from Goliyon Ki Raasleela Ram-Leela including "Nagada Sang Dhol", "Ang Laga De", and "Laal Ishq".',
+                badge: 'milestone',
+                major: true
+            },
+            {
+                year: '2015',
+                title: 'Bajirao Mastani — Queen of Melody',
+                description: '"Deewani Mastani", "Pinga", and "Mohe Rang Do Laal" — Sanjay Leela Bhansali\'s muse delivered an unforgettable hat-trick.',
+                badge: 'milestone',
+                major: true
+            },
+            {
+                year: '2018',
+                title: 'Padmaavat & Global Recognition',
+                description: '"Ghoomar" became a global sensation, transcending Indian cinema. Also won her fourth National Film Award.',
+                badge: 'award',
+                major: true
+            },
+            {
+                year: '2020',
+                title: 'Motherhood & New Beginnings',
+                description: 'Welcomed her son Devyaan. Continued releasing music and performing, proving that art and life beautifully coexist.',
+                badge: 'milestone',
+                major: false
+            },
+            {
+                year: '2022-24',
+                title: 'The Legacy Continues',
+                description: 'New tracks in Brahmāstra, continued world tours, and millions of streams — Shreya continues to be the defining voice of Indian music.',
+                badge: 'milestone',
+                major: true
+            }
+        ];
+
+        const GALLERY_DATA = [
+            { visual: '🎤', caption: 'The Voice That Echoes', subcaption: 'Live concert magic' },
+            { visual: '🏆', caption: '4 National Awards', subcaption: 'And counting...' },
+            { visual: '🎵', caption: '1000+ Songs', subcaption: 'In multiple languages' },
+            { visual: '🌍', caption: 'World Tours', subcaption: 'Touching hearts globally' },
+            { visual: '💫', caption: 'The Bhansali Muse', subcaption: 'A legendary collaboration' },
+            { visual: '❤️', caption: 'Millions of Hearts', subcaption: 'Connected through melody' }
+        ];
+
+        // ============ APP STATE ============
+
+        const state = {
+            currentMood: null,
+            mixerSlot1: null,
+            mixerSlot2: null,
+            audioContext: null,
+            scrollY: 0,
+            mouseX: 0,
+            mouseY: 0
+        };
+
+        // ============ INITIALIZATION ============
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCursorEffects();
+            initParticles();
+            initFloatingNotes();
+            initScrollObserver();
+            initMoodCards();
+            initMixer();
+            initTimeline();
+            initGallery();
+            initNavigation();
+            initRandomEmotion();
+            initSoundSystem();
+        });
+
+        // ============ CURSOR EFFECTS ============
+
+        function initCursorEffects() {
+            const glow = document.getElementById('cursorGlow');
+            const trail = document.getElementById('cursorTrail');
+
+            if (window.matchMedia('(pointer: fine)').matches) {
+                document.addEventListener('mousemove', (e) => {
+                    state.mouseX = e.clientX;
+                    state.mouseY = e.clientY;
+
+                    requestAnimationFrame(() => {
+                        glow.style.left = e.clientX + 'px';
+                        glow.style.top = e.clientY + 'px';
+                        trail.style.left = e.clientX + 'px';
+                        trail.style.top = e.clientY + 'px';
+                    });
+                });
+
+                // Add hover class for interactive elements
+                const interactives = document.querySelectorAll('a, button, .mood-card, .song-card, .mixer-mood-chip, .gallery-item');
+                interactives.forEach(el => {
+                    el.addEventListener('mouseenter', () => trail.classList.add('hovering'));
+                    el.addEventListener('mouseleave', () => trail.classList.remove('hovering'));
+                });
+            }
+        }
+
+        // ============ PARTICLE SYSTEM ============
+
+        function initParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.speedY = (Math.random() - 0.5) * 0.3;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                    this.hue = Math.random() > 0.5 ? 30 : 300; // gold or rose
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.opacity += (Math.random() - 0.5) * 0.01;
+                    this.opacity = Math.max(0.05, Math.min(0.5, this.opacity));
+
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${this.hue}, 50%, 70%, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.min(50, Math.floor(window.innerWidth / 30));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                animationId = requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // ============ FLOATING NOTES ============
+
+        function initFloatingNotes() {
+            const container = document.getElementById('floatingNotes');
+            const notes = ['♪', '♫', '♬', '♩', '🎵', '🎶'];
+
+            function createNote() {
+                const note = document.createElement('span');
+                note.className = 'floating-note';
+                note.textContent = notes[Math.floor(Math.random() * notes.length)];
+                note.style.left = Math.random() * 100 + '%';
+                note.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                note.style.animationDelay = Math.random() * 4 + 's';
+                note.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+                container.appendChild(note);
+
+                setTimeout(() => note.remove(), 14000);
+            }
+
+            // Create initial notes
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createNote, i * 800);
+            }
+
+            // Continuously create notes
+            setInterval(createNote, 2000);
+        }
+
+        // ============ SCROLL OBSERVER ============
+
+        function initScrollObserver() {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Section headers
+                        const tags = entry.target.querySelectorAll('.section-tag');
+                        const titles = entry.target.querySelectorAll('.section-title');
+                        const subtitles = entry.target.querySelectorAll('.section-subtitle');
+
+                        tags.forEach(el => el.classList.add('visible'));
+                        titles.forEach(el => el.classList.add('visible'));
+                        subtitles.forEach(el => el.classList.add('visible'));
+
+                        // Cards with stagger
+                        const cards = entry.target.querySelectorAll('.mood-card, .song-card, .timeline-item, .gallery-item');
+                        cards.forEach((card, i) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, i * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Navigation scroll effect
+            window.addEventListener('scroll', () => {
+                state.scrollY = window.scrollY;
+                updateNavigation();
+            }, { passive: true });
+        }
+
+        // ============ NAVIGATION ============
+
+        function initNavigation() {
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.getElementById(link.dataset.section);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        function updateNavigation() {
+            const nav = document.getElementById('floatingNav');
+            if (state.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.background = 'transparent';
+            }
+
+            // Update active link
+            const sections = ['home', 'moods', 'mixer', 'timeline', 'gallery'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    const link = document.querySelector(`.nav-link[data-section="${id}"]`);
+                    if (link) {
+                        if (rect.top <= 200 && rect.bottom >= 200) {
+                            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============ SOUND SYSTEM ============
+
+        function initSoundSystem() {
+            // Create a simple Web Audio API sound system for hover cues
+            try {
+                state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Web Audio API not supported');
+            }
+        }
+
+        function playTone(frequency = 440, duration = 0.1, type = 'sine') {
+            if (!state.audioContext) return;
+
+            try {
+                if (state.audioContext.state === 'suspended') {
+                    state.audioContext.resume();
+                }
+
+                const oscillator = state.audioContext.createOscillator();
+                const gainNode = state.audioContext.createGain();
+
+                oscillator.type = type;
+                oscillator.frequency.setValueAtTime(frequency, state.audioContext.currentTime);
+
+                gainNode.gain.setValueAtTime(0.05, state.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, state.audioContext.currentTime + duration);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(state.audioContext.destination);
+
+                oscillator.start();
+                oscillator.stop(state.audioContext.currentTime + duration);
+            } catch (e) {
+                // Silently fail
+            }
+        }
+
+        function playHoverSound() {
+            playTone(523, 0.08, 'sine'); // C5
+        }
+
+        function playClickSound() {
+            playTone(659, 0.12, 'sine'); // E5
+            setTimeout(() => playTone(784, 0.12, 'sine'), 50); // G5
+        }
+
+        function playMoodSelectSound(mood) {
+            const frequencies = {
+                happy: [523, 659, 784],      // C E G (major chord)
+                heartbroken: [440, 523, 659], // A C E (minor feel)
+                romantic: [494, 622, 740],    // B D# F# 
+                peaceful: [392, 494, 587],    // G B D
+                motivated: [523, 659, 784],   // C E G
+                nostalgic: [440, 554, 659]    // A C# E
+            };
+
+            const freqs = frequencies[mood] || [523, 659, 784];
+            freqs.forEach((f, i) => {
+                setTimeout(() => playTone(f, 0.2, 'sine'), i * 80);
+            });
+        }
+
+        // ============ MOOD CARDS ============
+
+        function initMoodCards() {
+            const cards = document.querySelectorAll('.mood-card');
+
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    playHoverSound();
+                });
+
+                card.addEventListener('click', () => {
+                    const mood = card.dataset.mood;
+                    playMoodSelectSound(mood);
+                    selectMood(mood);
+                });
+
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const mood = card.dataset.mood;
+                        playMoodSelectSound(mood);
+                        selectMood(mood);
+                    }
+                });
+            });
+        }
+
+        function selectMood(mood) {
+            state.currentMood = mood;
+            const moodData = MOODS[mood];
+            const songs = SONGS[mood];
+
+            // Update song section
+            const songsSection = document.getElementById('songs');
+            const moodSection = document.getElementById('moods');
+
+            document.getElementById('currentMoodEmoji').textContent = moodData.emoji;
+            document.getElementById('currentMoodTitle').textContent = moodData.name;
+            document.getElementById('songsSubtitle').textContent = moodData.subtitle;
+
+            // Update background
+            const songsBg = document.getElementById('songsBg');
+            songsBg.className = 'section-bg songs-bg ' + moodData.bgClass;
+
+            // Generate weather effects
+            generateWeatherEffect(moodData.weather);
+
+            // Generate song cards
+            const songsGrid = document.getElementById('songsGrid');
+            songsGrid.innerHTML = '';
+
+            songs.forEach((song, index) => {
+                const card = createSongCard(song, mood, index);
+                songsGrid.appendChild(card);
+            });
+
+            // Show songs section
+            moodSection.style.display = 'none';
+            songsSection.style.display = 'block';
+
+            // Scroll to songs
+            songsSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Trigger visibility animation
+            setTimeout(() => {
+                songsGrid.querySelectorAll('.song-card').forEach((card, i) => {
+                    setTimeout(() => card.classList.add('visible'), i * 80);
+                });
+            }, 300);
+
+            // Re-init cursor effects for new elements
+            reinitCursorForNewElements();
+        }
+
+        function createSongCard(song, mood, index) {
+            const card = document.createElement('div');
+            card.className = 'song-card';
+            card.style.transitionDelay = (index * 0.05) + 's';
+
+            card.innerHTML = `
+                <div class="song-card-shimmer"></div>
+                <div class="song-card-inner">
+                    <div class="song-album-art ${mood}">
+                        <span>${song.albumArt}</span>
+                        <div class="song-play-icon">▶</div>
+                    </div>
+                    <h3 class="song-title">${song.title}</h3>
+                    <p class="song-movie">${song.movie}</p>
+                    <p class="song-year">${song.year}</p>
+                    <div class="song-meta">
+                        <span class="meta-tag">🎼 ${song.composer}</span>
+                        <span class="meta-tag">✍️ ${song.lyricist}</span>
+                    </div>
+                    <p class="song-description">${song.description}</p>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                playClickSound();
+                openSongModal(song, mood);
+            });
+
+            card.addEventListener('mouseenter', () => playHoverSound());
+
+            return card;
+        }
+
+        // ============ WEATHER EFFECTS ============
+
+        function generateWeatherEffect(type) {
+            const container = document.getElementById('weatherEffect');
+            container.innerHTML = '';
+
+            switch (type) {
+                case 'rain':
+                    for (let i = 0; i < 50; i++) {
+                        const drop = document.createElement('div');
+                        drop.className = 'raindrop';
+                        drop.style.left = Math.random() * 100 + '%';
+                        drop.style.animationDelay = Math.random() * 2 + 's';
+                        drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+                        container.appendChild(drop);
+                    }
+                    break;
+
+                case 'sunrays':
+                    for (let i = 0; i < 8; i++) {
+                        const ray = document.createElement('div');
+                        ray.className = 'sunray';
+                        ray.style.left = (i * 14 + Math.random() * 5) + '%';
+                        ray.style.top = '0';
+                        ray.style.transform = `rotate(${Math.random() * 10 - 5}deg)`;
+                        ray.style.animationDelay = Math.random() * 3 + 's';
+                        ray.style.height = (Math.random() * 150 + 50) + 'px';
+                        container.appendChild(ray);
+                    }
+                    break;
+
+                case 'fireflies':
+                    for (let i = 0; i < 15; i++) {
+                        const fly = document.createElement('div');
+                        fly.className = 'firefly';
+                        fly.style.left = Math.random() * 100 + '%';
+                        fly.style.top = Math.random() * 100 + '%';
+                        fly.style.animationDelay = Math.random() * 5 + 's';
+                        fly.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                        container.appendChild(fly);
+                    }
+                    break;
+
+                case 'stars':
+                    for (let i = 0; i < 30; i++) {
+                        const star = document.createElement('div');
+                        star.className = 'star-particle';
+                        star.style.left = Math.random() * 100 + '%';
+                        star.style.top = Math.random() * 100 + '%';
+                        star.style.animationDelay = Math.random() * 3 + 's';
+                        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                        container.appendChild(star);
+                    }
+                    break;
+            }
+        }
+
+        // ============ SONG MODAL ============
+
+        function openSongModal(song, mood) {
+            const modal = document.getElementById('songModal');
+            const inner = document.getElementById('modalInner');
+
+            const moodData = MOODS[mood];
+
+            inner.innerHTML = `
+                <div class="modal-header">
+                    <div class="modal-album-art song-album-art ${mood}">
+                        <span>${song.albumArt}</span>
+                    </div>
+                    <div class="modal-song-info">
+                        <h2>${song.title}</h2>
+                        <p class="modal-movie">${song.movie}</p>
+                        <p class="modal-year">${song.year}</p>
+                        <div class="modal-credits">
+                            <span class="credit-tag">🎼 Composer: ${song.composer}</span>
+                            <span class="credit-tag">✍️ Lyricist: ${song.lyricist}</span>
+                            <span class="credit-tag">🎤 Singer: Shreya Ghoshal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="section-icon">📝</span> Lyrics Snippet
+                    </h3>
+                    <div class="lyrics-snippet">${song.lyrics}</div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="section-icon">${moodData.emoji}</span> Why This Song Fits Your Mood
+                    </h3>
+                    <div class="mood-reason">${song.moodReason}</div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="section-icon">💡</span> Trivia
+                    </h3>
+                    <p class="trivia-text">${song.trivia}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="section-icon">🎧</span> About This Track
+                    </h3>
+                    <p class="trivia-text">${song.description}</p>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Close handlers
+            document.getElementById('modalClose').onclick = closeModal;
+            document.getElementById('modalOverlay').onclick = closeModal;
+
+            document.addEventListener('keydown', handleModalEscape);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('songModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            document.removeEventListener('keydown', handleModalEscape);
+        }
+
+        function handleModalEscape(e) {
+            if (e.key === 'Escape') closeModal();
+        }
+
+        // ============ BACK TO MOODS ============
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('backToMoods').addEventListener('click', () => {
+                document.getElementById('songs').style.display = 'none';
+                document.getElementById('moods').style.display = 'block';
+                document.getElementById('moods').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ============ MOOD MIXER ============
+
+        function initMixer() {
+            const chips = document.querySelectorAll('.mixer-mood-chip');
+            const mixBtn = document.getElementById('mixBtn');
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    playHoverSound();
+                    const mood = chip.dataset.mood;
+
+                    if (state.mixerSlot1 === mood) {
+                        state.mixerSlot1 = null;
+                        chip.classList.remove('selected');
+                    } else if (state.mixerSlot2 === mood) {
+                        state.mixerSlot2 = null;
+                        chip.classList.remove('selected');
+                    } else if (!state.mixerSlot1) {
+                        state.mixerSlot1 = mood;
+                        chip.classList.add('selected');
+                    } else if (!state.mixerSlot2 && mood !== state.mixerSlot1) {
+                        state.mixerSlot2 = mood;
+                        chip.classList.add('selected');
+                    } else {
+                        return; // Both slots full
+                    }
+
+                    updateMixerSlots();
+                    mixBtn.disabled = !(state.mixerSlot1 && state.mixerSlot2);
+                });
+            });
+
+            mixBtn.addEventListener('click', () => {
+                if (state.mixerSlot1 && state.mixerSlot2) {
+                    playClickSound();
+                    performMix();
+                }
+            });
+        }
+
+        function updateMixerSlots() {
+            const slot1 = document.getElementById('mixerSlot1');
+            const slot2 = document.getElementById('mixerSlot2');
+
+            if (state.mixerSlot1) {
+                const mood = MOODS[state.mixerSlot1];
+                slot1.innerHTML = `<div class="slot-content"><span class="slot-mood-icon">${mood.emoji}</span><span class="slot-mood-name">${mood.name}</span></div>`;
+                slot1.classList.add('filled');
+            } else {
+                slot1.innerHTML = '<div class="slot-placeholder"><span class="slot-icon">+</span><span class="slot-text">First Mood</span></div>';
+                slot1.classList.remove('filled');
+            }
+
+            if (state.mixerSlot2) {
+                const mood = MOODS[state.mixerSlot2];
+                slot2.innerHTML = `<div class="slot-content"><span class="slot-mood-icon">${mood.emoji}</span><span class="slot-mood-name">${mood.name}</span></div>`;
+                slot2.classList.add('filled');
+            } else {
+                slot2.innerHTML = '<div class="slot-placeholder"><span class="slot-icon">+</span><span class="slot-text">Second Mood</span></div>';
+                slot2.classList.remove('filled');
+            }
+        }
+
+        function performMix() {
+            const key1 = `${state.mixerSlot1}+${state.mixerSlot2}`;
+            const key2 = `${state.mixerSlot2}+${state.mixerSlot1}`;
+            const combo = MOOD_MIXER_COMBOS[key1] || MOOD_MIXER_COMBOS[key2];
+
+            if (!combo) return;
+
+            const resultDiv = document.getElementById('mixerResult');
+            document.getElementById('mixerResultTitle').textContent = `${combo.emoji} ${combo.name}`;
+            document.getElementById('mixerResultDesc').textContent = combo.description;
+
+            const songsDiv = document.getElementById('mixerResultSongs');
+            songsDiv.innerHTML = '';
+
+            // Find actual song objects from the combo
+            combo.songs.forEach((songTitle, index) => {
+                let foundSong = null;
+                let foundMood = null;
+
+                for (const [mood, songs] of Object.entries(SONGS)) {
+                    const song = songs.find(s => s.title === songTitle);
+                    if (song) {
+                        foundSong = song;
+                        foundMood = mood;
+                        break;
+                    }
+                }
+
+                if (foundSong) {
+                    const card = createSongCard(foundSong, foundMood, index);
+                    songsDiv.appendChild(card);
+                    setTimeout(() => card.classList.add('visible'), index * 100 + 200);
+                }
+            });
+
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            reinitCursorForNewElements();
+        }
+
+        // ============ TIMELINE ============
+
+        function initTimeline() {
+            const container = document.getElementById('timelineContainer');
+
+            TIMELINE_DATA.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'timeline-item';
+                el.style.transitionDelay = (index * 0.1) + 's';
+
+                el.innerHTML = `
+                    <div class="timeline-dot ${item.major ? 'major' : ''}"></div>
+                    <span class="timeline-year">${item.year}</span>
+                    <h3 class="timeline-title">${item.title}</h3>
+                    <p class="timeline-desc">${item.description}</p>
+                    <span class="timeline-badge badge-${item.badge}">
+                        ${item.badge === 'award' ? '🏆 Award' : item.badge === 'milestone' ? '⭐ Milestone' : '🎵 Song'}
+                    </span>
+                `;
+
+                container.appendChild(el);
+            });
+        }
+
+        // ============ GALLERY ============
+
+        function initGallery() {
+            const grid = document.getElementById('galleryGrid');
+
+            GALLERY_DATA.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'gallery-item';
+                el.style.transitionDelay = (index * 0.1) + 's';
+
+                el.innerHTML = `
+                    <div class="gallery-placeholder">
+                        <span class="gallery-visual">${item.visual}</span>
+                        <h4 class="gallery-caption">${item.caption}</h4>
+                        <p class="gallery-subcaption">${item.subcaption}</p>
+                    </div>
+                `;
+
+                grid.appendChild(el);
+            });
+        }
+
+        // ============ RANDOM EMOTION ============
+
+        function initRandomEmotion() {
+            const btn = document.getElementById('randomEmotionBtn');
+
+            btn.addEventListener('click', () => {
+                playClickSound();
+                const moods = Object.keys(MOODS);
+                const randomMood = moods[Math.floor(Math.random() * moods.length)];
+
+                // Animate dice
+                btn.querySelector('.dice-icon').style.animation = 'none';
+                btn.querySelector('.dice-icon').offsetHeight;
+                btn.querySelector('.dice-icon').style.animation = 'pulse-note 0.3s ease 3';
+
+                setTimeout(() => {
+                    selectMood(randomMood);
+                }, 500);
+            });
+        }
+
+        // ============ UTILITY ============
+
+        function reinitCursorForNewElements() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+
+            const trail = document.getElementById('cursorTrail');
+            const newInteractives = document.querySelectorAll('.song-card, .mixer-mood-chip');
+
+            newInteractives.forEach(el => {
+                el.addEventListener('mouseenter', () => trail.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => trail.classList.remove('hovering'));
+            });
+        }
+
+        // ============ SMOOTH SCROLL POLYFILL ============
+
+        // Handle hero question click to scroll to moods
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroQuestion = document.getElementById('heroQuestion');
+            if (heroQuestion) {
+                heroQuestion.style.cursor = 'pointer';
+                heroQuestion.addEventListener('click', () => {
+                    playClickSound();
+                    document.getElementById('moods').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+
+        // ============ PARALLAX EFFECTS ============
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+
+            // Hero parallax
+            const heroBg = document.querySelector('.hero-bg-layers');
+            if (heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+
+            // Hero content parallax
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.15}px)`;
+                heroContent.style.opacity = 1 - (scrolled / 600);
+            }
+        }, { passive: true });
+
+        // ============ PERFORMANCE: Reduce animations when tab is hidden ============
+
+        document.addEventListener('visibilitychange', () => {
+            const canvas = document.getElementById('particleCanvas');
+            if (document.hidden) {
+                canvas.style.display = 'none';
+            } else {
+                canvas.style.display = 'block';
+            }
+        });
+
+        console.log('%c🎵 Shreya Ghoshal - Melody of Emotions %c\nA tribute to India\'s Nightingale', 
+            'color: #d4a574; font-size: 20px; font-weight: bold; font-family: serif;',
+            'color: #a89b8c; font-size: 12px;'
+        );
+    </script>
+</body>
+</html>
